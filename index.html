@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Weather Flow</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Background Elements -->
+        <div class="bg-shape circle-1"></div>
+        <div class="bg-shape circle-2"></div>
+        <div class="bg-shape circle-3"></div>
+
+        <main class="weather-card glassmorphism">
+            <header class="app-header">
+                <div class="search-bar">
+                    <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off">
+                    <button id="search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+                    <button id="location-btn" aria-label="Use Current Location"><i
+                            class="fas fa-location-crosshairs"></i></button>
+                </div>
+                <div id="error-message" class="error-hidden">City not found</div>
+            </header>
+
+            <div class="weather-content" id="weather-content">
+                <!-- Loading State -->
+                <div id="loading" class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Fetching weather data...</p>
+                </div>
+
+                <!-- Main Weather Display (Hidden initially) -->
+                <div id="weather-data" class="hidden">
+                    <div class="location-header">
+                        <h1 id="city-name">--</h1>
+                        <p id="date-time">--</p>
+                    </div>
+
+                    <div class="current-weather">
+                        <div class="weather-icon-container">
+                            <img id="weather-icon" src="" alt="Weather Icon">
+                        </div>
+                        <div class="temperature">
+                            <span id="temp-value">--</span><span class="unit">°C</span>
+                        </div>
+                        <div class="weather-description" id="weather-desc">--</div>
+                    </div>
+
+                    <div class="weather-details glass-panel">
+                        <div class="detail-item">
+                            <i class="fas fa-temperature-half"></i>
+                            <div class="detail-info">
+                                <span class="label">Feels Like</span>
+                                <span class="value" id="feels-like">--°</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-droplet"></i>
+                            <div class="detail-info">
+                                <span class="label">Humidity</span>
+                                <span class="value" id="humidity">--%</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-wind"></i>
+                            <div class="detail-info">
+                                <span class="label">Wind Speed</span>
+                                <span class="value" id="wind-speed">-- km/h</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                            <div class="detail-info">
+                                <span class="label">Pressure</span>
+                                <span class="value" id="pressure">-- hPa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
